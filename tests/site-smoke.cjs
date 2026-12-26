@@ -116,7 +116,7 @@ async function playFullGame(page) {
 
   // Every page: one H1, a title, a description, no layout shift.
   for (const p of ['', 'math-games/', 'math-games/addition-for-grade-1/', 'math-games/subtraction-for-grade-1/', 'math-games/counting-for-preschool/',
-    'language-games/', 'language-games/word-building-for-grade-1/', 'logic-games/', 'logic-games/memory-match-for-preschool/', 'logic-games/pattern-repeat-for-kindergarten/',
+    'language-games/', 'language-games/letter-matching-for-preschool/', 'language-games/word-building-for-grade-1/', 'logic-games/', 'logic-games/memory-match-for-preschool/', 'logic-games/pattern-repeat-for-kindergarten/',
     'grown-ups/', 'privacy/']) {
     const t0 = Date.now();
     await page.goto(origin + BASE + p, { waitUntil: 'load' });
@@ -247,8 +247,8 @@ async function playFullGame(page) {
   const words = sel => page.evaluate(q => (document.querySelector(q)?.innerText ?? '').split(/\s+/).filter(Boolean).length, sel);
   await page.goto(origin + BASE);
   const home = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-  check(home.includes('3 games ready, 5 on the way') && home.includes('1 game ready, 7 on the way'),
-    'home page counts: math 3 ready 5 on the way (Count objects is off the coming-soon list), reading 1 ready 7 on the way');
+  check(home.includes('3 games ready, 5 on the way') && home.includes('2 games ready, 6 on the way'),
+    'home page counts: math 3 ready 5 on the way (Count objects is off the coming-soon list), reading 2 ready 6 on the way');
   check(await page.locator(`main a.subject-card[href="${BASE}language-games/"]`).count() === 1, 'home page Reading games card links to /language-games/');
   check(home.includes('2 games ready, 2 on the way'), 'home page counts: logic 2 ready 2 on the way (Memory flip cards and Color pattern repeat are off the coming-soon list)');
   check(await page.locator(`main a.subject-card[href="${BASE}logic-games/"]`).count() === 1, 'home page Logic and memory card links to /logic-games/');
@@ -263,7 +263,7 @@ async function playFullGame(page) {
     'language category page: breadcrumbs Home > Reading games with a back button');
   check(await page.locator(`.grid a.game-card[href="${BASE}language-games/word-building-for-grade-1/"]`).count() === 1, 'language category page: lists Word Building for Grade 1');
   const soonText = await page.locator('.soon-list').innerText();
-  check(!/Word building/i.test(soonText) && /Sentence completion/.test(soonText), 'language category page: Word building is off the coming-soon list');
+  check(!/(Word building|Letter tap)/i.test(soonText) && /Sentence completion/.test(soonText), 'language category page: Word building and Letter tap are off the coming-soon list');
   const catWords = await words('main');
   check(catWords >= 500 && catWords <= 1100, `language category page: ${catWords} words of text (target 500 to 1000 of prose)`);
   await page.goto(origin + BASE + 'language-games/word-building-for-grade-1/');

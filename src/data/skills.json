@@ -26,6 +26,15 @@
     ],
     "topDifficulty": 5
   },
+  "language.letters.uppercase-matching": {
+    "name": "Uppercase letter matching",
+    "parentLabel": "Matching uppercase letters by shape",
+    "subject": "language",
+    "grade": [
+      "prek"
+    ],
+    "topDifficulty": 3
+  },
   "logic-memory.memory.matching-pairs": {
     "name": "Matching pairs",
     "parentLabel": "Remembering where pictures are and finding pairs",

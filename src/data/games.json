@@ -106,6 +106,27 @@
     }
   },
   {
+    "id": "letter-tap-prek",
+    "title": "Hazel’s Post Office",
+    "keywordTitle": "Letter Matching for Preschool",
+    "category": "language-games",
+    "slug": "letter-matching-for-preschool",
+    "grade": [
+      "prek"
+    ],
+    "ages": "4 to 5",
+    "skill": "language.letters.uppercase-matching",
+    "mechanic": "quiz",
+    "reward": "postcard",
+    "summary": "Help Hazel deliver the mail by tapping the envelope with the matching uppercase letter. Each delivery adds a picture stamp to your postcard.",
+    "minutes": "2 to 3",
+    "poster": "play/letter-tap-prek/poster.webp",
+    "source": {
+      "repo": "dr-nithish-kanna/letter-tap-prek",
+      "commit": "f1016cc"
+    }
+  },
+  {
     "id": "pattern-repeat-k",
     "title": "Bead Parlor",
     "keywordTitle": "Pattern Games for Kindergarten",

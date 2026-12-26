@@ -15,7 +15,7 @@
 8. Skip counting (Grade 2)
 
 ## Language (8)
-9. Letter tap (Pre-K)
+9. Letter tap (Pre-K). Built as "Hazel’s Post Office" (game 7). Six uppercase matches fill a postcard. Page at `/language-games/letter-matching-for-preschool/`. Local build, pending deployment.
 10. Drag letter to object (Pre-K)
 11. Phonics: sound to letter (Kindergarten)
 12. Sight word balloons (Kindergarten)

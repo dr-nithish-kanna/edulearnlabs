@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GamePlayer from '../../components/GamePlayer.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import games from '../../data/games.json';
+import skills from '../../data/skills.json';
+import { url } from '../../config';
+
+const game = games.find(g => g.id === 'letter-tap-prek')!;
+const skill = skills[game.skill as keyof typeof skills];
+const path = `${game.category}/${game.slug}/`;
+const page = new URL(url(path), Astro.site).href;
+const breadcrumbs = [
+  { name: 'Home', path: '' },
+  { name: 'Reading games', path: 'language-games/' },
+  { name: game.keywordTitle, path },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'LearningResource', name: game.title,
+    url: page, description: game.summary, isAccessibleForFree: true, inLanguage: 'en',
+    learningResourceType: 'Educational game', educationalLevel: 'Pre-K', typicalAgeRange: '4-5',
+    teaches: skill.parentLabel, timeRequired: 'PT3M', image: new URL(url(game.poster), Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map(({ name, path }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: new URL(url(path), Astro.site).href,
+    })),
+  },
+];
+---
+<Base
+  title="Free Letter Matching Game for Preschool | EduLearnLabs"
+  description="Help Hazel deliver six envelopes by matching uppercase letters. A free preschool game with spoken letter names, gentle hints and a postcard to fill."
+  path={path} nav="language" image={game.poster} jsonLd={jsonLd}>
+
+  <Breadcrumbs back={breadcrumbs[1]} items={breadcrumbs} />
+
+  <h1>{game.keywordTitle}</h1>
+  <p class="lead" style="font-size:20px;max-width:44em">Help Hazel sort the mail in <strong>{game.title}</strong>.
+    Match the letter on an envelope to the one Hazel shows you, then collect a picture stamp for each delivery.</p>
+
+  <GamePlayer game={game} topDifficulty={skill.topDifficulty}
+    posterAlt="Hazel the owl at the post office counter with a sample uppercase letter, letter envelopes and a postcard" />
+
+  <section class="prose">
+    <h2>What kids practice</h2>
+    <p>Children compare a printed uppercase letter with the letters on the envelopes and find the one with the same
+      shape. They start with two choices that look different, such as M and O. Later rounds can have three choices,
+      including letters with similar shapes, such as P and R. Hazel says the sample letter’s name while your child
+      looks at it. The progress shown on the Grown-ups page tracks how your child matches printed letters.</p>
+
+    <h2>How to play</h2>
+    <ol>
+      <li>Press Play and start a postcard.</li>
+      <li>Look at the uppercase letter Hazel holds up. Tap it any time to hear its name again.</li>
+      <li>Tap the envelope with exactly the same letter. On a keyboard, use Tab to move between buttons and Enter or Space to select.</li>
+      <li>Try again if you pick a different letter. Hazel can repeat the prompt and help your child notice the shape of the sample.</li>
+    </ol>
+
+    <h2>Six deliveries fill a postcard</h2>
+    <p>Every correct match adds a picture stamp, even if your child needed another try. After six deliveries, your
+      child can look at the completed postcard and choose another card or finish. The postcard is part of that play
+      session. The Grown-ups page keeps practice progress on this device.</p>
+
+    <h2>Who it is for</h2>
+    <p>This free game is designed for preschoolers ages 4 to 5. Your child can play by comparing the shapes on
+      screen, so they can solve every delivery with the sound turned off. One postcard takes about two to three minutes.</p>
+
+    <h2>Try it together</h2>
+    <p>Point to the sample and ask your child what they notice. Try “Does it have a curve?” or “Which one has the
+      same lines?” Give them time to check the envelopes. Later, pick one uppercase letter to look for together on
+      a cereal box, in a book title or on a sign.</p>
+
+    <p class="note">Find more practice in our <a href={url('language-games/')}>free reading games</a>, or try
+      counting apples and acorns in <a href={url('math-games/counting-for-preschool/')}>Counting Games for Preschool</a>.</p>
+  </section>
+
+  <AdSlot id="game-bottom" />
+</Base>

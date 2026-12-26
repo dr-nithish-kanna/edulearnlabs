@@ -7,7 +7,7 @@ export const MAX_PROFILES = 12;
 const SESSIONS_KEPT = 50; // per profile per game; older ones fold into totals
 
 export type DistractorKind = 'off-by-one' | 'off-by-two' | 'wrong-operation';
-/** Word games (slot-build, kit v0.4.0): how a letter tile missed. Recorded at most once per word by the kit. */
+/** Letter games: how a letter tile or envelope missed. */
 export type LetterMistake = 'letter-order' | 'wrong-vowel' | 'look-alike' | 'wrong-letter';
 /** Counting games (tap-count, kit v0.6.0, finish "done"): the Done bell was rung with objects still uncounted. Once a round at most. */
 export type CountMistake = 'skipped';
@@ -30,7 +30,7 @@ export interface SessionRecord {
   completed: boolean;
   missed: string[];
   mistakes: Partial<Record<MistakeKind, number>>;
-  /** fill-container, slot-build, pair-match and tap-count games: hints shown this session. Absent in quiz records. */
+  /** Hints shown this session, when the game reports them. */
   hints?: number;
   /** pair-match only (kit v0.5.0): total missed pairs this session. A fact for a parent page, never shown to the child. */
   misses?: number;
@@ -789,6 +789,11 @@ const LETTER_TIPS: Record<LetterMistake, string> = {
   'wrong-letter': 'Sometimes picks a letter that is not in the word. Say the word one sound at a time and find each sound together.',
 };
 
+const UPPERCASE_MATCHING_TIPS: Partial<Record<LetterMistake, string>> = {
+  'look-alike': 'Sometimes picks a letter with a similar shape. Compare P and R together and point to the extra slanted line on R.',
+  'wrong-letter': 'Sometimes picks a different letter. Look at the sample together and ask which envelope has the same lines and curves.',
+};
+
 /**
  * Counting games (tap-count, kit v0.6.0). Written for a parent of a 3 to 5 year old. In counting, "one away" means a
  * skipped or double counted object, not a slip in adding, so the counting skill gets its own wording. Never blames.
@@ -814,6 +819,11 @@ export function mistakeTip(store: Store, profile: string, skill: string): string
     for (const [k, n] of Object.entries(isObj(s.mistakes) ? s.mistakes : {})) counts[k] = (counts[k] ?? 0) + (Number(n) || 0);
   const [kind, n] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] ?? [];
   if (!kind || n < 3) return null;
+  if (skill === 'language.letters.uppercase-matching') {
+    return Object.prototype.hasOwnProperty.call(UPPERCASE_MATCHING_TIPS, kind)
+      ? UPPERCASE_MATCHING_TIPS[kind as LetterMistake] ?? null
+      : null;
+  }
   if (kind === 'wrong-operation' && skill.startsWith('math.subtraction.')) return WRONG_OPERATION_TIPS.subtraction;
   if (skill.startsWith('logic-memory.patterns.') && Object.prototype.hasOwnProperty.call(PATTERN_TIPS, kind)) return PATTERN_TIPS[kind as PatternMistake];
   if (skill.startsWith('math.counting.') && Object.prototype.hasOwnProperty.call(COUNT_TIPS, kind)) return COUNT_TIPS[kind];
