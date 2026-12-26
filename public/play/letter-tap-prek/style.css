@@ -10,11 +10,11 @@ h1{margin:0;font-size:1.24em;color:#174754;text-shadow:0 2px ivory;text-align:ce
 button{border:none;background:#fffbed;color:inherit;border-radius:2em;font:inherit;cursor:pointer;min-height:64px;min-width:64px;box-shadow:0 4px #28514840;touch-action:manipulation}
 button:focus-visible{outline:4px solid #5825b4;outline-offset:3px}
 button:active{transform:translateY(3px)}
-svg{width:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+button svg{width:34px;fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .cross,[aria-pressed=false] .waves{display:none}
 [aria-pressed=false] .cross{display:block}
 .counter{flex:1;min-height:0;gap:3vw;position:relative}
-img{height:99%;align-self:end;max-width:25vw;object-fit:contain;object-position:bottom}
+.mascot{height:99%;align-self:end;max-width:25vw;object-fit:contain;object-position:bottom}
 #prompt{gap:1vw;padding:0 2vw;border-radius:1em;position:relative}
 #prompt:before{content:'';position:absolute;left:-.7em;border:solid transparent .8em;border-right-color:#fffbed;border-left:0}
 strong,#choices button{font:bold min(17vh,11vw) Arial,sans-serif}
@@ -29,8 +29,7 @@ footer{background:repeating-linear-gradient(#edae71,#e39a5d 9.6vh,#c37d47 9.7vh,
 #choices:empty{display:none}
 #choices button{width:min(27vw,46vh);height:min(28vh,20vw);border-radius:.15em;background:linear-gradient(32deg,transparent 49%,#eac993 50%,transparent 51%) left top/50% 60% no-repeat,linear-gradient(-32deg,transparent 49%,#eac993 50%,transparent 51%) right top/50% 60% no-repeat,#fff6df;box-shadow:0 .07em #e3bf88,0 .13em #914d38}
 #choices .miss{opacity:.56}
-#choices .sent{background-color:#b8efcb;animation:deliver .64s ease-in forwards}
-@keyframes deliver{to{transform:translateY(-25vh) scale(.3) rotate(-9deg);opacity:0}}
+#choices .sent{background-color:#b8efcb}
 .action{background:#00675d;color:white;padding:.5em 1.4em;font-size:1.35em;box-shadow:0 5px #00423e}
 #finish{background:#fffbed;color:#24434c;box-shadow:0 5px #b87343}
 #status{position:absolute;top:0;left:0;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -38,7 +37,7 @@ footer{background:repeating-linear-gradient(#edae71,#e39a5d 9.6vh,#c37d47 9.7vh,
 .done #card{transform:rotate(2deg) scale(1.4);margin:0 4vw}
 @media(orientation:portrait){
 .counter{flex-wrap:wrap;align-content:end;gap:3vh 4vw}
-img{height:25vh;max-width:37vw}
+.mascot{height:25vh;max-width:37vw}
 #card{position:absolute;top:3vh}
 #card span{font-size:4vw}
 #choices button{height:22vh;font-size:15vw}
@@ -60,4 +59,64 @@ strong{position:relative}
   0%{clip-path:inset(0 100% 0 0)}
   45%{clip-path:inset(0 0 0 0)}
   100%{clip-path:inset(0 0 0 100%)}
+}
+
+.ambient{position:absolute;inset:0 0 41% 0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient::before,.ambient::after{content:"";position:absolute;width:62px;height:15px;border-radius:50%;background:rgba(255,255,244,.5);box-shadow:14px -6px 0 0 rgba(255,255,244,.5),-12px -3px 0 -1px rgba(255,255,244,.5);animation:post-cloud 25s ease-in-out infinite alternate}
+.ambient::before{top:12%;left:12%}.ambient::after{top:26%;left:71%;animation-duration:30s;animation-delay:-10s}
+.ambient i{position:absolute;width:8px;height:10px;border-radius:80% 30% 80% 30%;background:#f8cf78;opacity:.75;animation:post-flutter 6s ease-in-out infinite alternate}
+.ambient i::after{content:"";position:absolute;left:6px;width:8px;height:10px;border-radius:30% 80% 30% 80%;background:#f4a891;transform-origin:left center;animation:post-wing .35s ease-in-out infinite alternate}
+.ambient i:nth-child(1){left:8%;top:72%}.ambient i:nth-child(2){left:24%;top:41%;animation-delay:-2s}.ambient i:nth-child(3){left:40%;top:62%;animation-delay:-4s}.ambient i:nth-child(4){left:58%;top:38%;animation-delay:-1s}.ambient i:nth-child(5){left:76%;top:70%;animation-delay:-3s}.ambient i:nth-child(6){left:91%;top:43%;animation-delay:-5s}.ambient i:nth-child(n+7){display:none}
+@keyframes post-flutter{0%{transform:translate(0,0) rotate(-10deg)}50%{transform:translate(18px,-16px) rotate(10deg)}100%{transform:translate(36px,-4px) rotate(-8deg)}}
+@keyframes post-wing{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes post-cloud{from{transform:translateX(-12px)}to{transform:translateX(30px)}}
+body.paused .ambient *,body.paused .ambient::before,body.paused .ambient::after,body.paused .ambient i::after{animation-play-state:paused!important}
+body.reduce .ambient *,body.reduce .ambient::before,body.reduce .ambient::after,body.reduce .ambient i::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ambient *,.ambient::before,.ambient::after,.ambient i::after{animation:none!important}}
+
+main{position:relative;isolation:isolate}
+nav,.counter,footer{position:relative;z-index:1}
+.mascot{overflow:visible;pointer-events:none;flex-shrink:0}
+.flight{display:none;position:fixed;z-index:5;pointer-events:none;min-height:0;min-width:0}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduce) .flight{display:flex;animation:soar .65s ease-in-out both}
+  body:not(.reduce) #card .filled:not(:has(+ .filled)){animation:pop .43s ease-out}
+  body:not(.reduce).done #card{animation:yay .7s ease-out}
+  body:not(.reduce) #play:not([hidden]){animation:invite 3s ease-in-out infinite}
+  body:not(.reduce) #choices .miss{animation:wiggle .42s ease-out}
+}
+@keyframes invite{65%,100%{translate:0 0}78%{translate:0 -7px}90%{translate:0 -2px}}
+@keyframes yay{40%{translate:0 -9%;rotate:-8deg}70%{rotate:6deg}}
+@keyframes wiggle{30%{rotate:-5deg}65%{rotate:4deg}}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.36) rotate(8deg)}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.07)}}
+.mascot{width:auto}
+.flight{background:#fff5db;border-radius:.15em;font:bold min(17vh,11vw) Arial;color:#233f46;border:4px solid #e4ae65;box-shadow:0 5px #b07842}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduce) #choices .sent{opacity:0}
+  body:not(.reduce) #head{animation:curious 5s ease-in-out infinite}
+  body:not(.reduce) :is(#eye-left,#eye-right){animation:blink 4.2s infinite}
+  body:not(.reduce) .look{animation:peek 4s ease-in-out infinite}
+  body:not(.reduce) #charm{animation:pendulum 1.95s ease-in-out infinite alternate}
+  body:not(.reduce) #wing-right{animation:wave 4s ease-in-out infinite}
+  body:not(.reduce):is(.cheering,.done) #wing-right{animation:flap .34s ease-in-out 3}
+  body:not(.reduce):is(.cheering,.done) #wing-left{animation:flap .34s ease-in-out 3;--angle:57deg}
+  body:not(.reduce):is(.cheering,.done) #hazel{animation:hop .65s ease-out}
+  body:not(.reduce).thinking #head{animation:tilt .55s ease-out forwards}
+}
+.cheering :is(#eye-left,#eye-right){opacity:0}
+.cheering #eyes-happy{opacity:1}
+@keyframes tilt{to{transform:rotate(10deg)}}
+@keyframes hop{15%{transform:scale(1.04,.91)}50%{transform:translateY(-28px) rotate(-5deg)}85%{transform:scale(1.03,.96)}}
+@keyframes flap{50%{transform:rotate(var(--angle,-57deg))}}
+@keyframes pendulum{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes curious{25%{transform:rotate(-6deg) translateY(-4px)}60%,72%{transform:rotate(6deg)}}
+@keyframes wave{10%,28%{transform:rotate(-48deg)}20%,38%{transform:rotate(-12deg)}50%{transform:none}}
+@keyframes peek{25%,50%{transform:translate(4px,2px)}70%{transform:translateY(4px)}}
+@keyframes soar{
+  0%,72%{opacity:1}
+  35%{transform:translate(0,-13vh) scale(.76) rotate(-12deg)}
+  90%,100%{transform:translate(var(--dx),var(--dy)) scale(.14) rotate(8deg)}
+  100%{opacity:0}
 }

@@ -1,5 +1,5 @@
 {
-  "schema":1,"id":"shape-match-prek","version":"1.0.0","title":"Coral Cove",
+  "schema":1,"id":"shape-match-prek","version":"1.1.0","title":"Coral Cove",
   "grade":["prek"],"subject":"math","topic":"geometry","skill":"math.geometry.shape-matching",
   "mechanic":"quiz","session":{"maxQuestions":6},"reward":{"type":"reef"}
 }

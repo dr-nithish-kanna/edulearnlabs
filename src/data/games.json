@@ -123,7 +123,7 @@
     "poster": "play/letter-tap-prek/poster.webp",
     "source": {
       "repo": "dr-nithish-kanna/letter-tap-prek",
-      "commit": "f1016cc"
+      "commit": "cdceb11"
     }
   },
   {
@@ -164,7 +164,7 @@
     "minutes": "2 to 3",
     "poster": "play/shape-match-prek/poster.webp",
     "source": {
-      "commit": "b499432"
+      "commit": "9c70952"
     }
   }
 ]

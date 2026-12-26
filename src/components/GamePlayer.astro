@@ -12,6 +12,18 @@ const { game, topDifficulty, posterAlt = `${game.title} game screen: a sum, thre
      data-src={url(`play/${game.id}/index.html`)} data-manifest={url(`play/${game.id}/asset-manifest.json`)}>
   <div class="player">
     <img src={url(game.poster)} alt={posterAlt} width="1200" height="900" fetchpriority="high">
+    {game.id === 'shape-match-prek' && (
+      <div class="poster-ambience" data-poster-ambience aria-hidden="true" hidden>
+        <span class="poster-bubble"></span>
+        <span class="poster-bubble"></span>
+        <span class="poster-bubble"></span>
+      </div>
+    )}
+    {game.id === 'letter-tap-prek' && (
+      <div class="poster-ambience" data-poster-ambience aria-hidden="true" hidden>
+        <span class="poster-plane"></span>
+      </div>
+    )}
     <button class="btn btn--primary play" data-play type="button">▶ Play</button>
   </div>
   <div class="progress-row" data-progress data-game={game.id} data-skill={game.skill} data-top={topDifficulty} hidden></div>
@@ -26,5 +38,93 @@ const { game, topDifficulty, posterAlt = `${game.title} game screen: a sum, thre
 </div>
 <script>
   import { initPlayer } from '../scripts/player';
+  import { load } from '../scripts/progress';
   document.querySelectorAll<HTMLElement>('[data-game-player]').forEach(initPlayer);
+
+  const ambience = document.querySelectorAll<HTMLElement>('[data-poster-ambience]');
+  if (ambience.length) {
+    const syncMotion = () => {
+      const reducedMotion = load().settings.reducedMotion;
+      ambience.forEach(layer => { layer.hidden = reducedMotion; });
+    };
+    syncMotion();
+    document.addEventListener('ell:settings', syncMotion);
+    window.addEventListener('storage', syncMotion);
+  }
 </script>
+<style>
+  .poster-ambience {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :global(.is-playing) .poster-ambience {
+    display: none;
+  }
+
+  .poster-bubble {
+    position: absolute;
+    bottom: 11%;
+    left: 6%;
+    width: clamp(8px, 2vw, 17px);
+    aspect-ratio: 1;
+    border: 1px solid rgb(238 252 255 / 90%);
+    border-radius: 50%;
+    background: rgb(164 230 249 / 26%);
+    box-shadow: inset 2px 2px 2px rgb(255 255 255 / 50%);
+    opacity: 0;
+    animation: poster-rise 7s ease-out infinite;
+  }
+
+  .poster-bubble:nth-child(2) {
+    left: 10%;
+    bottom: 5%;
+    width: clamp(6px, 1.3vw, 11px);
+    animation-delay: 1.5s;
+  }
+
+  .poster-bubble:nth-child(3) {
+    left: 91%;
+    bottom: 16%;
+    animation-delay: 2.6s;
+  }
+
+  .poster-plane {
+    position: absolute;
+    top: 19%;
+    left: 0;
+    width: 100%;
+    height: clamp(15px, 2.8vw, 30px);
+    opacity: 0;
+    animation: poster-glide 11s ease-in-out infinite;
+  }
+
+  .poster-plane::before {
+    content: '';
+    display: block;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1.5;
+    background: linear-gradient(155deg, #fff8dc 45%, #d7ba86 46%, #fff0c9 52%);
+    clip-path: polygon(0 26%, 100% 0, 66% 100%, 38% 62%, 25% 79%, 23% 48%);
+    transform: rotate(-9deg);
+  }
+
+  @keyframes poster-rise {
+    0% { opacity: 0; transform: translateY(0); }
+    14% { opacity: .9; }
+    62%, 100% { opacity: 0; transform: translate(9px, -105px); }
+  }
+
+  @keyframes poster-glide {
+    0% { opacity: 0; transform: translate(-6%, 0); }
+    8%, 30% { opacity: .95; }
+    42%, 100% { opacity: 0; transform: translate(102%, -34px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster-ambience { display: none; }
+  }
+</style>

@@ -49,11 +49,17 @@ function settings(s){
   if(!audio) window.speechSynthesis?.cancel()
 }
 function reef(count){
+  if(count && card.childElementCount===6){
+    const earned=card.children[count-1]
+    earned.classList.add('filled')
+    card.setAttribute('aria-label',count+' of six fish')
+    return
+  }
   card.replaceChildren()
   card.setAttribute('aria-label',count+' of six fish')
   fishColors.forEach((color,i)=>{
     const fish=document.createElement('span')
-    if(i<count)fish.className='filled'
+    fish.style.setProperty('--delay',(-i*.32)+'s')
     fish.style.color=color
     fish.innerHTML=`<svg viewBox="0 0 70 56" aria-hidden="true">
       <g stroke="#104666" stroke-width="3" fill="currentColor" stroke-linejoin="round">
@@ -70,6 +76,7 @@ function repeat(){
   if(!busy && round && !paused) speak('Find the '+round.target+'!')
 }
 function next(){
+  resetMotion()
   round=deck.next()
   busy=false
   errors=0
@@ -101,6 +108,32 @@ document.addEventListener('keydown',event=>{
     buttons[Number(event.key)-1]?.click()
   }
 })
+// Use real layout coordinates so rewards travel to the correct slot in portrait too.
+function celebrate(button){
+  const slot=card.children[deck.completed].getBoundingClientRect()
+  const from=button.getBoundingClientRect()
+  const dx=slot.x+slot.width/2-from.x-from.width/2
+  const dy=slot.y+slot.height/2-from.y-from.height/2
+  const flight=button.cloneNode(true)
+  flight.removeAttribute('class')
+  flight.className='flight'
+  flight.disabled=true
+  flight.setAttribute('aria-hidden','true')
+  Object.assign(flight.style,{left:from.x+'px',top:from.y+'px',width:from.width+'px',height:from.height+'px'})
+  flight.style.setProperty('--dx',dx+'px')
+  flight.style.setProperty('--dy',dy+'px')
+  flight.replaceChildren()
+  const fish=card.children[deck.completed].querySelector('svg').cloneNode(true)
+  flight.style.color=fishColors[deck.completed]
+  flight.append(fish)
+  document.body.append(flight)
+  setTimeout(()=>flight.remove(),750)
+  document.body.classList.add('cheering')
+}
+function resetMotion(){
+  document.body.classList.remove('cheering','thinking')
+  document.querySelector('.flight')?.remove()
+}
 function choose(shape,button){
   if(busy || paused || !record)return
   if(shape!==round.target){
@@ -108,6 +141,7 @@ function choose(shape,button){
     if(errors===1){
       if(!record.missed.includes(round.target)) record.missed.push(round.target)
     }
+    document.body.classList.add('thinking')
     button.classList.add('miss')
     setTimeout(()=>button.classList.remove('miss'),550)
     if(errors>=2)prompt.classList.add('hint')
@@ -123,6 +157,8 @@ function choose(shape,button){
     else repeat()
     return
   }
+  document.body.classList.remove('thinking')
+  celebrate(button)
   busy=true
   button.classList.add('sent')
   deck.solve(errors===0)
@@ -146,6 +182,7 @@ function choose(shape,button){
   })
 }
 function end(completed){
+  resetMotion()
   if(record && record.questions){
     record.completed=completed
     record.durationSec=Math.round((Date.now()-Date.parse(record.startedAt))/1000)
@@ -178,8 +215,8 @@ sound.onclick=()=>{
   if(audio)repeat()
 }
 host.onSettings(settings)
-host.onPause(()=>{paused=true;window.speechSynthesis?.cancel()})
-host.onResume(()=>{paused=false;repeat()})
+host.onPause(()=>{document.body.classList.add('paused');paused=true;window.speechSynthesis?.cancel()})
+host.onResume(()=>{document.body.classList.remove('paused');paused=false;repeat()})
 const init=await host.ready()
 settings(init.settings)
 reef(0)

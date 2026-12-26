@@ -38,11 +38,18 @@ function settings(s){
   if(!audio) window.speechSynthesis?.cancel()
 }
 function postcard(count){
+  if(count && card.childElementCount===6){
+    const earned=card.children[count-1]
+    earned.textContent=stamps[count-1]
+    earned.classList.add('filled')
+    card.setAttribute('aria-label',count+' of six stamps')
+    return
+  }
   card.replaceChildren()
   card.setAttribute('aria-label',count+' of six stamps')
-  stamps.forEach((icon,i)=>{
+  stamps.forEach(()=>{
     const stamp=document.createElement('span')
-    if(i<count){stamp.textContent=icon;stamp.className='filled'}
+
     card.append(stamp)
   })
 }
@@ -50,6 +57,7 @@ function repeat(){
   if(!busy && round && !paused) speak('Find the letter '+round.target+'!')
 }
 function next(){
+  resetMotion()
   round=deck.next()
   busy=false
   errors=0
@@ -69,6 +77,29 @@ function next(){
   if(keyboard) choices.firstChild.focus({preventScroll:true})
   repeat()
 }
+// Use real layout coordinates so rewards travel to the correct slot in portrait too.
+function celebrate(button){
+  const slot=card.children[deck.completed].getBoundingClientRect()
+  const from=button.getBoundingClientRect()
+  const dx=slot.x+slot.width/2-from.x-from.width/2
+  const dy=slot.y+slot.height/2-from.y-from.height/2
+  const flight=button.cloneNode(true)
+  flight.removeAttribute('class')
+  flight.className='flight'
+  flight.disabled=true
+  flight.setAttribute('aria-hidden','true')
+  Object.assign(flight.style,{left:from.x+'px',top:from.y+'px',width:from.width+'px',height:from.height+'px'})
+  flight.style.setProperty('--dx',dx+'px')
+  flight.style.setProperty('--dy',dy+'px')
+  flight.textContent=button.textContent
+  document.body.append(flight)
+  setTimeout(()=>flight.remove(),750)
+  document.body.classList.add('cheering')
+}
+function resetMotion(){
+  document.body.classList.remove('cheering','thinking')
+  document.querySelector('.flight')?.remove()
+}
 function choose(letter,button){
   if(busy || paused || !record)return
   if(letter!==round.target){
@@ -77,6 +108,7 @@ function choose(letter,button){
       const kind=['PR','EF'].some(pair=>pair.includes(letter)&&pair.includes(round.target))?'look-alike':'wrong-letter'
       record.mistakes[kind]=(record.mistakes[kind]||0)+1
     }
+    document.body.classList.add('thinking')
     button.classList.add('miss')
     setTimeout(()=>button.classList.remove('miss'),550)
     if(errors>=2)prompt.classList.add('hint')
@@ -84,6 +116,8 @@ function choose(letter,button){
     repeat()
     return
   }
+  document.body.classList.remove('thinking')
+  celebrate(button)
   busy=true
   button.classList.add('sent')
   deck.solve(errors===0)
@@ -107,6 +141,7 @@ function choose(letter,button){
   })
 }
 function end(completed){
+  resetMotion()
   if(record && record.questions){
     record.completed=completed
     record.durationSec=Math.round((Date.now()-Date.parse(record.startedAt))/1000)
@@ -138,8 +173,8 @@ sound.onclick=()=>{
   if(audio)repeat()
 }
 host.onSettings(settings)
-host.onPause(()=>{paused=true;window.speechSynthesis?.cancel()})
-host.onResume(()=>{paused=false;repeat()})
+host.onPause(()=>{document.body.classList.add('paused');paused=true;window.speechSynthesis?.cancel()})
+host.onResume(()=>{document.body.classList.remove('paused');paused=false;repeat()})
 const init=await host.ready()
 settings(init.settings)
 postcard(0)

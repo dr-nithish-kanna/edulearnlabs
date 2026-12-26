@@ -14,7 +14,7 @@ nav svg,#prompt>svg{width:32px;fill:none;stroke:currentColor;stroke-width:3;stro
 .cross,[aria-pressed=false] .waves{display:none}
 [aria-pressed=false] .cross{display:block}
 .counter{flex:1;min-height:0;gap:3vw;position:relative}
-img{width:26vw;max-height:100%;object-fit:contain}
+.mascot{width:26vw;max-height:100%;object-fit:contain}
 #prompt{gap:1vw;padding:.45em 1em;border:4px solid #fff;border-radius:1.6em;position:relative}
 #prompt:before{content:'';position:absolute;left:-.7em;border:solid transparent .8em;border-right-color:#fffce9;border-left:0}
 strong{display:block}
@@ -34,13 +34,13 @@ footer,#choices{gap:3vw}
 #finish{background:#fffce9;box-shadow:0 6px #b5dddb}
 #status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #prompt.hint .shape{stroke:#ad460c;stroke-width:7;fill:#ffbf50}
-body:not(.playing) img{width:37vw}
+body:not(.playing) .mascot{width:37vw}
 body:not(.playing,.done) #card{display:none}
 .done #card{transform:scale(1.2)}
 @media(orientation:portrait){
   main{grid-template-rows:62% 38%;background-size:auto 100%}
   .counter{align-items:end;padding-bottom:4vh;gap:1vw}
-  img{width:35vw}
+  .mascot{width:35vw}
   #prompt{padding:.35em .65em}
   #card{position:absolute;top:4vh;grid-template-columns:repeat(6,1fr)}
   #card span{width:12vw}
@@ -48,21 +48,73 @@ body:not(.playing,.done) #card{display:none}
   .shape{width:16vw}
   #prompt .shape{width:18vw}
   .action{font-size:1.1em;padding:.5em 1em}
-  body:not(.playing) img{width:60vw;max-height:26vh}
+  body:not(.playing) .mascot{width:60vw;max-height:26vh}
   .done #card{transform:none}
 }
 @media(prefers-reduced-motion:no-preference){
-  body:not(.reduce) .filled:last-of-type,body:not(.reduce) .filled:not(:has(+ .filled)){animation:arrive .48s ease-out}
   body:not(.reduce) #choices .sent{animation:bob .55s ease-in-out}
   body:not(.reduce) #prompt.hint .shape{animation:bob .7s ease-in-out 2}
 }
-@keyframes arrive{from{transform:translateY(55%) scale(.45);opacity:0}}
 @keyframes bob{50%{transform:translateY(-7%) scale(1.08)}}
 #choices [data-shape=triangle] .shape{transform:scale(.88)}
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:4/5){
   .counter{padding-bottom:1vh}
   #card{top:0}
   #card span{width:9vw}
-  img{max-height:24vh}
+  .mascot{max-height:24vh}
   #prompt .shape{width:14vw}
+}
+
+.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient::before,.ambient::after{content:"";position:absolute;top:-25%;height:110%;width:22%;background:linear-gradient(110deg,transparent,rgba(220,255,239,.16),transparent);transform-origin:top center;animation:reef-light 9s ease-in-out infinite alternate}
+.ambient::before{left:17%}.ambient::after{left:65%;animation-delay:-4s}
+.ambient i{position:absolute;bottom:2%;width:13px;height:13px;border:2px solid rgba(227,255,252,.72);border-radius:50%;box-shadow:inset 2px 2px 2px rgba(255,255,255,.45);animation:reef-bubble 7s linear infinite;opacity:0}
+.ambient i:nth-child(1){left:6%;animation-delay:-1s}.ambient i:nth-child(2){left:9%;width:8px;height:8px;animation-delay:-4s}.ambient i:nth-child(3){left:13%;animation-delay:-6s;animation-duration:9s}.ambient i:nth-child(4){left:20%;width:7px;height:7px;animation-delay:-2s}.ambient i:nth-child(5){left:28%;width:9px;height:9px;animation-delay:-5s}.ambient i:nth-child(6){left:36%;width:7px;height:7px;animation-delay:-3s}.ambient i:nth-child(7){left:64%;width:8px;height:8px;animation-delay:-6s}.ambient i:nth-child(8){left:73%;animation-delay:-2s;animation-duration:9s}.ambient i:nth-child(9){left:81%;width:7px;height:7px;animation-delay:-5s}.ambient i:nth-child(10){left:88%;animation-delay:-3s}.ambient i:nth-child(11){left:92%;width:9px;height:9px;animation-delay:-6s}.ambient i:nth-child(12){left:96%;width:7px;height:7px;animation-delay:-1s}
+@keyframes reef-bubble{0%{transform:translate(0,0) scale(.75);opacity:0}10%{opacity:.75}85%{opacity:.6}100%{transform:translate(24px,-650px) scale(1.15);opacity:0}}
+@keyframes reef-light{from{transform:rotate(-7deg);opacity:.55}to{transform:rotate(8deg);opacity:1}}
+body.paused .ambient *,body.paused .ambient::before,body.paused .ambient::after{animation-play-state:paused!important}
+body.reduce .ambient *,body.reduce .ambient::before,body.reduce .ambient::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ambient *,.ambient::before,.ambient::after{animation:none!important}}
+
+main{position:relative;isolation:isolate}
+nav,.counter,footer{position:relative;z-index:1}
+.mascot{overflow:visible;pointer-events:none;flex-shrink:0}
+.flight{display:none;position:fixed;z-index:5;pointer-events:none;min-height:0;min-width:0}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduce) .flight{display:flex;animation:soar .65s ease-in-out both}
+  body:not(.reduce) #card .filled:not(:has(+ .filled)){animation:pop .43s ease-out}
+  body:not(.reduce).done #card{animation:yay .7s ease-out}
+  body:not(.reduce) #play:not([hidden]){animation:invite 3s ease-in-out infinite}
+  body:not(.reduce) #choices .miss{animation:wiggle .42s ease-out}
+}
+@keyframes invite{65%,100%{translate:0 0}78%{translate:0 -7px}90%{translate:0 -2px}}
+@keyframes yay{40%{translate:0 -9%;rotate:-8deg}70%{rotate:6deg}}
+@keyframes wiggle{30%{rotate:-5deg}65%{rotate:4deg}}
+@keyframes pop{0%{transform:scale(.4) rotate(-20deg)}60%{transform:scale(1.36) rotate(8deg)}}
+@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46.5%{transform:scaleY(.07)}}
+#fin{transform-origin:174px 163px}
+#far{transform-origin:157px 172px}
+#rear{transform-origin:76px 168px}
+#eye{transform-origin:297px 91px}
+.flight{background:none;box-shadow:none}
+.flight svg{width:55%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.reduce) .mascot{animation:swim 3.6s ease-in-out infinite}
+  body:not(.reduce) #fin{animation:paddle 1.8s ease-in-out infinite alternate}
+  body:not(.reduce) :is(#far,#rear){animation:paddle 1.8s ease-in-out infinite alternate-reverse}
+  body:not(.reduce) #eye{animation:blink 4s infinite}
+  body:not(.reduce):is(.cheering,.done) .mascot{animation:dive .87s ease-in-out}
+  body:not(.reduce):is(.cheering,.done) #fin{animation-duration:.35s}
+  body:not(.reduce) .filled svg{animation:floatfish 2s var(--delay) ease-in-out infinite}
+  body:not(.reduce).thinking #fin{animation:paddle .55s alternate 2}
+}
+@keyframes paddle{from{transform:rotate(-26deg)}to{transform:rotate(42deg)}}
+@keyframes swim{0%,100%{transform:translate(-3%,3%) rotate(3deg)}50%{transform:translate(3%,-6%) rotate(-5deg)}}
+@keyframes dive{30%{transform:translateY(-15%) rotate(-14deg)}70%{transform:translateY(7%) rotate(9deg)}}
+@keyframes floatfish{50%{transform:translate(5%,-10%) rotate(-7deg)}}
+@keyframes soar{
+  0%{transform:scale(.15)}
+  36%{transform:translateY(-13vh) scale(1.1) rotate(-17deg)}
+  100%{transform:translate(var(--dx),var(--dy)) scale(.35)}
 }
