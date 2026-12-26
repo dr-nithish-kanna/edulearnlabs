@@ -62,5 +62,14 @@
       "k"
     ],
     "topDifficulty": 5
+  },
+  "math.geometry.shape-matching": {
+    "name": "Shape matching",
+    "parentLabel": "Matching shapes, including when they turn",
+    "subject": "math",
+    "grade": [
+      "prek"
+    ],
+    "topDifficulty": 3
   }
 }

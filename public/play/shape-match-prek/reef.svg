@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#80e4df"/><stop offset=".48" stop-color="#38b9c1"/><stop offset="1" stop-color="#127c9f"/></linearGradient>
+  <linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffe8ab"/><stop offset="1" stop-color="#eac780"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#efffdb" stop-opacity=".7"/><stop offset="1" stop-color="#eaffee" stop-opacity="0"/></radialGradient>
+  <g id="bubbles" fill="none" stroke="#d4fffa" stroke-width="3" opacity=".6"><circle cx="0" cy="0" r="9"/><circle cx="21" cy="-36" r="5"/><circle cx="-8" cy="-65" r="4"/></g>
+  <g id="weed" fill="none" stroke-linecap="round"><path d="M0 0 Q-24-56-8-127 Q1-68 0 0" fill="#328f85"/><path d="M0 0 Q29-51 23-104 Q4-58 0 0" fill="#4aab91"/><path d="M0 0 Q-3-73 12-150" stroke="#67c2a0" stroke-width="10"/></g>
+  <g id="coral" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0v-63m0 38-24-20v-22m24 24 24-19v-22m-24 19-12-12v-17" stroke="#ed8d83" stroke-width="13"/><path d="M0-63v-13m-24 9v-9m48-8v-8m-36-2v-8" stroke="#ffb39d" stroke-width="12"/></g>
+</defs>
+<path fill="url(#water)" d="M0 0h1200v700H0z"/>
+<ellipse cx="610" cy="0" rx="600" ry="240" fill="url(#glow)"/>
+<g fill="#edfff0" opacity=".10"><path d="M105 0h140L37 515H0z"/><path d="M360 0h98L211 570h-57z"/><path d="M766 0h83l200 553h-55z"/><path d="M1026 0h110l64 216v212z"/></g>
+<path d="M0 35 Q100 20 200 35 T400 35 T600 35 T800 35 T1000 35 T1200 35" fill="none" stroke="#e0fff0" stroke-width="8" opacity=".28"/>
+<use href="#bubbles" transform="translate(97 323) scale(1.1)"/><use href="#bubbles" transform="translate(1080 255) scale(.85)"/><use href="#bubbles" transform="translate(280 185) scale(.55)"/><use href="#bubbles" transform="translate(940 430) scale(.65)"/>
+<path d="M0 594 Q155 560 310 604 T618 609 T923 594 T1200 591 V700H0Z" fill="url(#sand)"/>
+<path d="M0 640 Q184 608 339 638 T646 647 T950 628 T1200 639" fill="none" stroke="#fff3c4" stroke-width="5" opacity=".5"/>
+<use href="#weed" transform="translate(47 646) scale(1.3)"/><use href="#coral" transform="translate(143 628) scale(1.1)"/><use href="#weed" transform="translate(245 628) scale(.75)"/><use href="#weed" transform="translate(958 628) scale(.8)"/><use href="#coral" transform="translate(1052 641) scale(1.25)"/><use href="#weed" transform="translate(1177 648) scale(1.2)"/>
+<g fill="#d7b577" opacity=".65"><ellipse cx="338" cy="659" rx="5" ry="2"/><ellipse cx="379" cy="636" rx="4" ry="2"/><ellipse cx="835" cy="661" rx="6" ry="2"/><ellipse cx="900" cy="641" rx="4" ry="2"/></g>
+<g fill="#f9b9a8"><path d="M302 644q14-23 28 0z"/><path d="M877 643q14-23 28 0z"/></g>
+</svg>

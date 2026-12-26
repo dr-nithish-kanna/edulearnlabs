@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 235">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#a8df98"/><stop offset="1" stop-color="#67b98a"/></linearGradient><linearGradient id="shell" x2="0" y2="1"><stop stop-color="#59ad91"/><stop offset="1" stop-color="#318575"/></linearGradient></defs>
+<!-- back flippers -->
+<path d="M87 155 Q54 151 30 172 Q14 188 26 197 Q43 209 94 184" fill="#65b68a" stroke="#388c79" stroke-width="5" stroke-linejoin="round"/>
+<path d="M176 163 Q194 181 196 208 Q195 224 181 223 Q163 220 140 185" fill="#69b98b" stroke="#388c79" stroke-width="5"/>
+<!-- head and body -->
+<path d="M180 104 Q206 91 222 94 Q235 47 281 43 Q326 39 339 74 Q353 113 329 135 Q315 148 291 145 Q274 144 264 134 Q245 162 196 169 L145 158Z" fill="url(#body)" stroke="#388c79" stroke-width="5" stroke-linejoin="round"/>
+<!-- shell -->
+<path d="M42 151 Q38 82 94 51 Q130 30 175 48 Q215 64 226 123 Q229 148 212 161 Q130 184 55 165 Q43 162 42 151Z" fill="url(#shell)" stroke="#287b70" stroke-width="6"/>
+<path d="M53 149 Q132 169 216 143 L213 159 Q132 183 56 164Z" fill="#8dc9a0" stroke="#287b70" stroke-width="4"/>
+<g fill="#8ac9a1" stroke="#388e7c" stroke-width="4" stroke-linejoin="round"><path d="M95 61 119 48 143 56 147 82 124 96 101 84Z"/><path d="M151 58 176 55 195 73 191 99 168 107 149 87Z"/><path d="M75 89 97 86 119 100 116 126 88 133 67 115Z"/><path d="M124 101 146 87 166 109 162 135 137 143 119 127Z"/><path d="M170 111 193 102 212 113 212 136 187 144 166 134Z"/></g>
+<!-- front flipper -->
+<path d="M171 151 Q194 149 211 160 Q220 178 202 209 Q192 225 177 218 Q158 208 152 179 Q148 160 171 151Z" fill="#8bd19a" stroke="#388c79" stroke-width="5"/>
+<path d="M180 193q8 4 15 0" fill="none" stroke="#65b68a" stroke-width="4" stroke-linecap="round"/>
+<!-- face -->
+<ellipse cx="297" cy="91" rx="9" ry="13" fill="#245c5d"/><circle cx="300" cy="86" r="3.5" fill="#fff"/><circle cx="323" cy="110" r="3" fill="#509b80"/><ellipse cx="278" cy="112" rx="10" ry="5" fill="#f3aaa1" opacity=".65"/><path d="M301 119 Q311 127 322 119" fill="none" stroke="#327b70" stroke-width="4" stroke-linecap="round"/>
+</svg>

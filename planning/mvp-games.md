@@ -5,7 +5,7 @@
    fill-container "give me N" on level 4, parade of baby animals reward). Page at `/math-games/counting-for-preschool/`
    (`math.counting.count-objects`). Website side is done; the game build and poster arrive with
    `npm run sync-game -- ../count-objects-prek`.
-2. Shape matching (Pre-K)
+2. Shape matching (Pre-K). Built as "Coral Cove" (game 8). Six matches bring six fish home. Page at `/math-games/shape-matching-for-preschool/`. Pending deployment.
 3. Count to 20 (Kindergarten)
 4. Add with objects (Kindergarten)
 5. Addition within 20 (Grade 1). Built as "Addition Garden" and redesigned on 2026-11-12 as a hands-on game (Seed Stall,

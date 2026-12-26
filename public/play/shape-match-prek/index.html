@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coral Cove</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <section>
+    <nav>
+      <button id="home" aria-label="Back to games"><svg viewBox="0 0 32 32"><path d="M15 6 5 16l10 10M6 16h21"/></svg></button>
+      <h1>Coral Cove</h1>
+      <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 32 32"><path d="M4 12h6l7-6v20l-7-6H4z"/><path class="waves" d="M22 11q5 5 0 10M26 7q8 9 0 18"/><path class="cross" d="m21 12 8 8m0-8-8 8"/></svg></button>
+    </nav>
+    <div class="counter">
+      <img src="turtle.svg" alt="Pip the sea turtle">
+      <button id="prompt" hidden>Find <strong></strong><svg viewBox="0 0 32 32"><path d="M4 12h6l7-6v20l-7-6H4zM22 11q5 5 0 10M26 7q8 9 0 18"/></svg></button>
+      <div id="card" role="img"></div>
+    </div>
+  </section>
+  <footer>
+    <button id="play" class="action" disabled>Play</button>
+    <div id="choices"></div>
+    <button id="finish" class="action" hidden>Finish</button>
+  </footer>
+  <div id="status" role="status"></div>
+</main>
+<script type="module" src="game.js"></script>
+</html>

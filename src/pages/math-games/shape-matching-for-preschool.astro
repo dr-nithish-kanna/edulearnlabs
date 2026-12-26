@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GamePlayer from '../../components/GamePlayer.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import games from '../../data/games.json';
+import skills from '../../data/skills.json';
+import { url } from '../../config';
+
+const game = games.find(g => g.id === 'shape-match-prek')!;
+const skill = skills[game.skill as keyof typeof skills];
+const path = `${game.category}/${game.slug}/`;
+const page = new URL(url(path), Astro.site).href;
+const breadcrumbs = [
+  { name: 'Home', path: '' },
+  { name: 'Math games', path: 'math-games/' },
+  { name: game.keywordTitle, path },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'LearningResource', name: game.title,
+    url: page, description: game.summary, isAccessibleForFree: true, inLanguage: 'en',
+    learningResourceType: 'Educational game', educationalLevel: 'Pre-K', typicalAgeRange: '3-5',
+    teaches: skill.parentLabel, timeRequired: 'PT3M', image: new URL(url(game.poster), Astro.site).href,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map(({ name, path }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: new URL(url(path), Astro.site).href,
+    })),
+  },
+];
+---
+<Base
+  title="Free Shape Matching Game for Preschool | EduLearnLabs"
+  description="Match shapes on seashells and bring six fish to Coral Cove. A free preschool game with circles, squares, triangles and more."
+  path={path} nav="math" image={game.poster} jsonLd={jsonLd}>
+
+  <Breadcrumbs back={breadcrumbs[1]} items={breadcrumbs} />
+
+  <h1>{game.keywordTitle}</h1>
+  <p class="lead" style="font-size:20px;max-width:44em">Dive into <strong>{game.title}</strong>. Tap the shell with the
+    same shape as the sample and watch a fish swim into the reef. Six matches fill the reef.</p>
+
+  <GamePlayer game={game} topDifficulty={skill.topDifficulty}
+    posterAlt="Coral Cove game screen with a sample shape, shell buttons and an underwater reef" />
+
+  <section class="prose">
+    <h2>What kids practice</h2>
+    <p>Children compare a sample with the shapes on the shells. They start with two choices and look for familiar
+      circles, squares and triangles. As the game gets trickier, they can see three shells and meet ovals and
+      rectangles too. In the last step, a shape can turn. A square balanced on one corner still has the same four
+      equal sides, and a triangle still has three sides however it points.</p>
+
+    <h2>How to play</h2>
+    <ol>
+      <li>Press Play and start the game.</li>
+      <li>Look at the sample shape, then look at the shape on each shell.</li>
+      <li>Tap the shell with the matching shape. With a keyboard, use Tab to move between buttons and Enter or Space to choose.</li>
+      <li>If you need another try, look back at the sample and compare the shapes again.</li>
+    </ol>
+
+    <h2>Six fish in the reef</h2>
+    <p>Every correct match brings a fish into the reef, including matches that take another try. After six rounds
+      the reef is full. Your child can enjoy the fish and choose whether to play again. The reef is part of that play
+      session. Matching progress is saved in this browser and is available on the Grown-ups page.</p>
+
+    <h2>Who it is for</h2>
+    <p>Coral Cove is a free game for preschoolers ages 3 to 5 who are beginning to compare familiar shapes. The
+      sample and choices stay visible, so children can solve each round by looking. One visit takes about two to
+      three minutes.</p>
+
+    <h2>Try it together</h2>
+    <p>Ask your child whether a shape has straight sides or curves. Try turning a square piece of paper together
+      and counting its sides again. Then look for more matches nearby, such as a circle on a clock or a rectangle
+      on a book cover.</p>
+
+    <p class="note">Try <a href={url('math-games/counting-for-preschool/')}>Counting Games for Preschool</a> next, or
+      see all the <a href={url('math-games/')}>free math games</a>.</p>
+  </section>
+
+  <AdSlot id="game-bottom" />
+</Base>

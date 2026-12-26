@@ -146,5 +146,25 @@
       "repo": "dr-nithish-kanna/pattern-repeat-k",
       "commit": "4165a65"
     }
+  },
+  {
+    "id": "shape-match-prek",
+    "title": "Coral Cove",
+    "keywordTitle": "Shape Matching for Preschool",
+    "category": "math-games",
+    "slug": "shape-matching-for-preschool",
+    "grade": [
+      "prek"
+    ],
+    "ages": "3 to 5",
+    "skill": "math.geometry.shape-matching",
+    "mechanic": "quiz",
+    "reward": "reef",
+    "summary": "Tap the shell with the matching shape. Match circles, squares, triangles and more to bring six fish to your coral reef.",
+    "minutes": "2 to 3",
+    "poster": "play/shape-match-prek/poster.webp",
+    "source": {
+      "commit": "b499432"
+    }
   }
 ]

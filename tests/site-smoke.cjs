@@ -115,7 +115,7 @@ async function playFullGame(page) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 
   // Every page: one H1, a title, a description, no layout shift.
-  for (const p of ['', 'math-games/', 'math-games/addition-for-grade-1/', 'math-games/subtraction-for-grade-1/', 'math-games/counting-for-preschool/',
+  for (const p of ['', 'math-games/', 'math-games/addition-for-grade-1/', 'math-games/subtraction-for-grade-1/', 'math-games/counting-for-preschool/', 'math-games/shape-matching-for-preschool/',
     'language-games/', 'language-games/letter-matching-for-preschool/', 'language-games/word-building-for-grade-1/', 'logic-games/', 'logic-games/memory-match-for-preschool/', 'logic-games/pattern-repeat-for-kindergarten/',
     'grown-ups/', 'privacy/']) {
     const t0 = Date.now();
@@ -247,8 +247,8 @@ async function playFullGame(page) {
   const words = sel => page.evaluate(q => (document.querySelector(q)?.innerText ?? '').split(/\s+/).filter(Boolean).length, sel);
   await page.goto(origin + BASE);
   const home = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
-  check(home.includes('3 games ready, 5 on the way') && home.includes('2 games ready, 6 on the way'),
-    'home page counts: math 3 ready 5 on the way (Count objects is off the coming-soon list), reading 2 ready 6 on the way');
+  check(home.includes('4 games ready, 4 on the way') && home.includes('2 games ready, 6 on the way'),
+    'home page counts: math 4 ready 4 on the way, reading 2 ready 6 on the way');
   check(await page.locator(`main a.subject-card[href="${BASE}language-games/"]`).count() === 1, 'home page Reading games card links to /language-games/');
   check(home.includes('2 games ready, 2 on the way'), 'home page counts: logic 2 ready 2 on the way (Memory flip cards and Color pattern repeat are off the coming-soon list)');
   check(await page.locator(`main a.subject-card[href="${BASE}logic-games/"]`).count() === 1, 'home page Logic and memory card links to /logic-games/');
@@ -439,6 +439,22 @@ async function playFullGame(page) {
   await gameFrame().evaluate(() => parent.postMessage({ type: 'GameExit', reason: 'home' }, location.origin));
   await page.locator('.overlay').waitFor({ state: 'hidden' });
 
+  // ---------- Coral Cove: discovery, game page, and progress registration ----------
+  const shapePath = 'math-games/shape-matching-for-preschool/';
+  await page.goto(origin + BASE);
+  check(await page.locator(`main a.game-card[href="${BASE}${shapePath}"]`).count() === 1, 'home page lists Coral Cove');
+  await page.goto(origin + BASE + 'math-games/');
+  check(await page.locator(`.grid a.game-card[href="${BASE}${shapePath}"]`).count() === 1, 'math category lists Coral Cove');
+  await page.goto(origin + BASE + shapePath);
+  check(await page.locator('h1').innerText() === 'Shape Matching for Preschool', 'shape game page: H1 is the keyword title');
+  check(await page.locator('[data-game-player][data-game="shape-match-prek"][data-reward="reef"]').count() === 1,
+    'shape game page: player is wired with the session reef');
+  check(await page.locator('[data-progress][data-skill="math.geometry.shape-matching"][data-top="3"]').count() === 1,
+    'shape game page registers progress for three levels of shape matching');
+  check(await page.locator('.player img').getAttribute('src') === `${BASE}play/shape-match-prek/poster.webp`,
+    'shape game page uses the Coral Cove poster');
+  check(sitemap.includes(`/${shapePath}</loc>`), 'sitemap lists Coral Cove');
+
   // ---------- Hedgehog Picnic: math category, game page, home, sitemap, privacy (no game build needed) ----------
   await page.goto(origin + BASE);
   check(await page.locator(`main a.game-card[href="${BASE}math-games/counting-for-preschool/"]`).count() === 1, 'home page lists Hedgehog Picnic');
@@ -446,7 +462,7 @@ async function playFullGame(page) {
   check(await page.locator(`.grid a.game-card[href="${BASE}math-games/counting-for-preschool/"]`).count() === 1, 'math category page: lists the counting game');
   check(await page.locator('.site-header a[aria-current="page"]').innerText() === 'Math games', 'math category page: Math games is the current nav item');
   const mathSoon = await page.locator('.soon-list').innerText();
-  check(!/Count objects/.test(mathSoon) && /Shape matching/.test(mathSoon), 'math category page: Count objects is off the coming-soon list');
+  check(!/Count objects/.test(mathSoon) && !/Shape matching/.test(mathSoon), 'math category page: Counting and shape matching are off the coming-soon list');
   const mathWords = await words('main section.prose');
   check(mathWords >= 500 && mathWords <= 1000, `math category page: ${mathWords} words of prose (target 500 to 1000)`);
   check(await page.locator(`main section.prose a[href="${BASE}math-games/counting-for-preschool/"]`).count() >= 1, 'math category page: the Pre-K text links to the counting game');
